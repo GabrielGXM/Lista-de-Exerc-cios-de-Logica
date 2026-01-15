@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>Conversor de Dolar para Real</h1>
+<h2 id="Cotacao-H2"> </h2>
+
+<input type="number" id="DolarQTD">
+
+<button onclick="ImprimirResultado()">Calcular Valor em Real</button>
+
+<p id="ResultadoCalc"></p>
+
+<script>
+    const COTACAO_DOLAR = 5.37;
+    let DOLAR_QTD = 0;
+
+    let CotacaoH2 = document.getElementById("Cotacao-H2")
+    CotacaoH2.innerHTML = `Contação atual ${COTACAO_DOLAR}`
+    
+    function converterReal(DOLAR_QTD,COTACAO_DOLAR){
+        let ConversaoReal = DOLAR_QTD * COTACAO_DOLAR
+        return ConversaoReal
+    }
+
+    function ImprimirResultado(){
+        DOLAR_QTD = document.getElementById("DolarQTD").value
+        let Result = converterReal(DOLAR_QTD,COTACAO_DOLAR)
+        ResultadoCalc = document.getElementById("ResultadoCalc")
+
+        ResultadoCalc.innerHTML = `A converção para Real é R$ ${Result}`
+    }
+     
+</script>
+</body>
+</html>

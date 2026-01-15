@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Calcule a Média do Estoque</h1>
+<div>
+    <div>
+        <p>Quantidade Minima</p>
+        <input type="number" id="qtdMinInput">
+    </div>
+    <div>
+        <p>Quantidade Máxima</p>
+        <input type="number" id="qtdMaxInput">
+    </div>
+    <Button onclick="butaoClick()">Calcular Media</Button>
+    <div id="Result">
+
+    </div>
+</div>
+
+<script>
+    
+    function CalcularMedia(QTD_MIN,QTD_MAX){
+        let ESTOQUE_MEDIO = (parseInt(QTD_MIN) + parseInt(QTD_MAX)) / 2;
+        return ESTOQUE_MEDIO;
+    }
+
+    function butaoClick(){
+        var Qtd_MAX_Input = document.getElementById("qtdMaxInput")
+        var Qtd_MIN_Input = document.getElementById("qtdMinInput")
+
+        var Qtd_MAX = Qtd_MAX_Input.value
+        var Qtd_MIN = Qtd_MIN_Input.value
+
+        let Resultado = parseInt(CalcularMedia(Qtd_MIN,Qtd_MAX));
+
+        let Result = document.getElementById("Result")
+        Result.innerHTML = "<h2> O resultado da Média é "+ Resultado + " </h2>"
+    }
+</script>
+</body>
+</html>
