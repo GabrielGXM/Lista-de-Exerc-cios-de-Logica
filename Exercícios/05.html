@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<script>
+function GetTempo(){
+    let tempo;
+    do{
+        tempo = Number(prompt("Quanto tempo durou a viagem?(em horas)"))
+    }while(isNaN(tempo) || tempo === 0)
+    
+    return tempo;
+}
+
+function GetVelocidade(){
+    let velocidade;
+    do{
+        velocidade = Number(prompt("Qual foi a velocidade em media durante a viagem?"))
+    }while(isNaN(velocidade) || velocidade === 0)
+    return velocidade;
+}
+
+function CalcDistancia(tempo,velocidade){
+    distancia  =  tempo  *  velocidade;
+    return distancia;
+}
+ 
+function CalcLitrosUsados(distancia){
+    litros_usados = distancia / 12;
+    return litros_usados;
+}
+
+function CalculoTotal(){
+    tempo = GetTempo();
+    velocidade = GetVelocidade();
+    distancia = CalcDistancia(tempo,velocidade);
+    console.log(`Em uma viagem de ${tempo}h com velocidade media de ${velocidade}km/h. sua distância percorrida foi de aproximadamente ${distancia}Km's.`)
+    
+    litros_usados = CalcLitrosUsados(distancia);
+    console.log(`A quantidade de Litros usados é de ${litros_usados}L.`)
+}
+
+CalculoTotal()    
+</script>
+</body>
+</html>
+
+
+

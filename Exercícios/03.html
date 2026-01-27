@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            margin:0;
+            padding: 0;
+            
+        }
+
+        #ContentBox{
+            justify-self: center;
+        }
+
+        #inputName{
+            width: 200px;
+            height: 20px;
+            padding: 15px auto;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .numberInpt{
+            width: 94px;
+            height: 20px;
+            margin-bottom: 5px;
+        }
+
+        #ButCalc{
+            width: 210px;
+            height: 30px;
+            padding: 20px 20 px 20px 20px;
+
+        }
+    </style>
+</head>
+<body>
+    <div id="ContentBox">
+        <h1>Calculo de Comissão de pedido</h1>
+        <div>
+            <input type="text" id="inputName" placeholder="Digite seu nome"> 
+        </div>
+        <div>
+            <input type="number" name="id" id="inputIdPeca" placeholder="ID" class="numberInpt">
+            <input type="number" name="Quantity" id="inputQtd" placeholder="Quantidade" class="numberInpt">
+        </div>
+        <div>
+            <button id="ButCalc" onclick="CalcularComicao()">Calcular Comissão</button>
+            <div id="output"></div>
+        </div>
+    </div>
+<script>
+
+    function GuardarNomeVendedor(){
+       let nomeVendedor = document.getElementById("inputName").value
+
+       return nomeVendedor
+    }
+
+    function PrecificarPedido(IdProd,QtdProd){
+       
+        console.log(IdProd)
+        let productPrice = 0
+        switch(IdProd){
+            case 1:
+                productPrice = 22.42;
+                console.log(productPrice * QtdProd);
+                break;
+
+            case 2:
+                productPrice = 34.45;
+                console.log(productPrice * QtdProd);
+                break;
+
+            case 3:
+                productPrice = 11.90;
+                console.log(productPrice * QtdProd);
+                break;
+
+            default:
+                console.log("ID nao encontrado!")
+        }
+        
+        return productPrice * QtdProd
+    }
+
+    function CalcularComicao(){
+        let nome = GuardarNomeVendedor()
+        let IdProd = parseInt(document.getElementById("inputIdPeca").value)
+        let QtdProd = parseInt(document.getElementById("inputQtd").value)
+
+        if (isNaN(IdProd) || isNaN(QtdProd)) {
+            alert("Por favor, preencha o ID e a Quantidade corretamente.");
+            return;
+        }
+
+        let precoFinal = PrecificarPedido(IdProd,QtdProd)
+        let comicaoVend = precoFinal * (5 / 100)
+
+        let Resposta = document.getElementById("output")
+        Resposta.innerHTML = `<p>Vendedor ${nome}</p> <p>O preço final é:R$ ${precoFinal.toFixed(2)}.</p> <p>E a sua comição é de R$ ${comicaoVend.toFixed(2)}</p>`
+        
+
+    }
+
+
+</script>
+</body>
+</html>

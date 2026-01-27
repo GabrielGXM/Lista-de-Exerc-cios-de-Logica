@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    const valores = [2,5,7,15];
+
+
+    function CalcularNum(){
+        console.log(`Valores da lista: ${valores}`);
+        console.log("---------------------------------");
+        for(i = 0;i < valores.length; i++){
+            for (let j = i + 1; j < valores.length; j++) {
+        
+                let valor1 = valores[i];
+                let valor2 = valores[j];
+
+                let soma = valor1 + valor2;
+                let multi = valor1 * valor2;
+
+                console.log(`Par [${valor1}, ${valor2}]: Soma = ${soma} | Multiplicação = ${multi}`);
+            }
+        }
+
+    }
+
+</script>
+</body>
+</html>
